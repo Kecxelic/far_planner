@@ -9,6 +9,7 @@ set(BUILD_SHARED_LIBS OFF)
 set(CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake)
 
 ## Find catkin macros and libraries
+
 find_package(catkin REQUIRED COMPONENTS
   roscpp
   std_msgs

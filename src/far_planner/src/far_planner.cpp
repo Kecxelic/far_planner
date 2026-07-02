@@ -432,7 +432,7 @@ void FARMaster::LoadROSParams() {
   nh.param<float>(master_prefix + "vehicle_height",        master_params_.vehicle_height, 0.75);
   nh.param<float>(master_prefix + "sensor_range",          master_params_.sensor_range, 50.0);
   nh.param<float>(master_prefix + "terrain_range",         master_params_.terrain_range, 15.0);
-  nh.param<float>(master_prefix + "local_planner_range",   master_params_.local_planner_range, 5.0);
+  nh.param<float>(master_prefix + "local_planner_range",   master_params_.local_planner_range, 0.5);
   nh.param<float>(master_prefix + "visualize_ratio",       master_params_.viz_ratio, 1.0);
   nh.param<bool>(master_prefix  + "is_viewpoint_extend",   master_params_.is_viewpoint_extend, true);
   nh.param<bool>(master_prefix  + "is_multi_layer",        master_params_.is_multi_layer, false);
@@ -535,6 +535,8 @@ void FARMaster::LoadROSParams() {
 }
 
 void FARMaster::OdomCallBack(const nav_msgs::OdometryConstPtr& msg) {
+  
+  
   // transform from odom frame to mapping frame
   std::string odom_frame = msg->header.frame_id;
   tf::Pose tf_odom_pose;
