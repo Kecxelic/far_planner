@@ -16,3 +16,103 @@
     <!-- Launch Graph Manager for saving and loading graph -->
     <include file="$(find graph_decoder)/launch/decoder.launch" />
 </launch>
+
+
+
+
+<!-- <launch> -->
+    <!-- 针对FAST-LIVO2 SLAM系统的话题映射 -->
+    <!-- <arg name="odom_topic" default="/LIVO2/imu_propagate"/> -->
+    <!-- <arg name="terrain_cloud_topic" default="/cloud_registered"/> -->
+    <!-- <arg name="terrain_local_topic" default="/cloud_registered"/> -->
+    <!-- <arg name="scan_cloud_topic" default="/cloud_registered"/> -->
+    <!-- <arg name="config" default="real_robot"/> -->
+    
+    <!-- <node pkg="far_planner" type="far_planner" name="far_planner" output="screen"> -->
+        <!-- <rosparam command="load" file="$(find far_planner)/config/$(arg config).yaml" /> -->
+        <!-- <remap from="/odom_world" to="$(arg odom_topic)"/>  -->
+        <!-- <remap from="/terrain_cloud" to="$(arg terrain_cloud_topic)"/> -->
+        <!-- <remap from="/scan_cloud" to="$(arg scan_cloud_topic)"/> -->
+        <!-- <remap from="/terrain_local_cloud" to="$(arg terrain_local_topic)"/> -->
+    <!-- </node> -->
+    
+    <!-- <node type="rviz" name="far_rviz" pkg="rviz" args="-d $(find far_planner)/rviz/$(arg config).rviz" respawn="true"/> -->
+
+    <!-- Launch Graph Manager for saving and loading graph -->
+    <!-- <include file="$(find graph_decoder)/launch/decoder.launch" /> -->
+<!-- </launch> -->
+
+
+
+
+<!-- <launch>
+    <arg name="odom_topic" default="/state_estimation"/>
+    <arg name="terrain_cloud_topic" default="/terrain_map_ext"/>
+    <arg name="terrain_local_topic" default="/terrain_map"/>
+    <arg name="scan_cloud_topic" default="/registered_scan"/>
+    <arg name="config" default="default"/>
+    <arg name="map_file" default="/home/agilex/xwj/pcd2pgm_ws/map.yaml"/> -->
+    
+    <!-- 加载地图 -->
+    <!-- <node name="map_server" pkg="map_server" type="map_server" args="$(arg map_file)">
+        <param name="frame_id" value="map"/>
+    </node> -->
+
+    <!-- AMCL 定位 -->
+    <!-- <node pkg="amcl" type="amcl" name="amcl" output="screen"> -->
+        <!-- 基本参数 -->
+        <!-- <param name="min_particles" value="100"/>
+        <param name="max_particles" value="5000"/>
+        <param name="kld_err" value="0.05"/>
+        <param name="kld_z" value="0.99"/> -->
+        
+        <!-- 激光参数 -->
+        <!-- <param name="laser_min_range" value="0.1"/>
+        <param name="laser_max_range" value="30.0"/>
+        <param name="laser_max_beams" value="30"/>
+        <param name="laser_z_hit" value="0.95"/>
+        <param name="laser_z_short" value="0.1"/>
+        <param name="laser_z_max" value="0.05"/>
+        <param name="laser_z_rand" value="0.05"/>
+        <param name="laser_sigma_hit" value="0.2"/>
+        <param name="laser_lambda_short" value="0.1"/>
+        <param name="laser_likelihood_max_dist" value="2.0"/> -->
+        
+        <!-- 里程计参数 -->
+        <!-- <param name="odom_model_type" value="diff"/>
+        <param name="odom_alpha1" value="0.2"/>
+        <param name="odom_alpha2" value="0.2"/>
+        <param name="odom_alpha3" value="0.2"/>
+        <param name="odom_alpha4" value="0.2"/>
+        <param name="odom_frame_id" value="odom"/>
+        <param name="base_frame_id" value="base_link"/>
+        <param name="global_frame_id" value="map"/> -->
+        
+        <!-- 初始位置参数（可以设置为未知） -->
+        <!-- <param name="initial_pose_x" value="0.0"/>
+        <param name="initial_pose_y" value="0.0"/>
+        <param name="initial_pose_a" value="0.0"/>
+        <param name="initial_cov_xx" value="0.5"/>
+        <param name="initial_cov_yy" value="0.5"/>
+        <param name="initial_cov_aa" value="0.5"/> -->
+        
+        <!-- 重映射 -->
+        <!-- <remap from="scan" to="$(arg scan_cloud_topic)"/>
+        <remap from="odom" to="$(arg odom_topic)"/>
+    </node> -->
+
+    <!-- Far Planner 节点 -->
+    <!-- <node pkg="far_planner" type="far_planner" name="far_planner" output="screen">
+        <rosparam command="load" file="$(find far_planner)/config/$(arg config).yaml" />
+        <remap from="/odom_world" to="$(arg odom_topic)"/> 
+        <remap from="/terrain_cloud" to="$(arg terrain_cloud_topic)"/>
+        <remap from="/scan_cloud" to="$(arg scan_cloud_topic)"/>
+        <remap from="/terrain_local_cloud" to="$(arg terrain_local_topic)"/>
+    </node> -->
+
+    <!-- RViz 可视化 -->
+    <!-- <node type="rviz" name="far_rviz" pkg="rviz" args="-d $(find far_planner)/rviz/$(arg config).rviz" respawn="true"/> -->
+
+    <!-- Graph Manager -->
+    <!-- <include file="$(find graph_decoder)/launch/decoder.launch" /> -->
+<!-- </launch> --> 
